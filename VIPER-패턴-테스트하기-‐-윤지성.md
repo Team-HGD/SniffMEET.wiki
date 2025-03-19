@@ -212,4 +212,4 @@ Spy와 Mock 객체를 구현한 후,  Interactor 동작을 확인하기 위해�
 
 ## 레퍼런스
 
-https://gagan5278.medium.com/unit-testing-in-viper-architecture-with-swift-ddac88a0b8eb
+[Unit Testing in VIPER Architecture with Swift](https://gagan5278.medium.com/unit-testing-in-viper-architecture-with-swift-ddac88a0b8eb)
