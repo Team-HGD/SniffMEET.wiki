@@ -8,30 +8,53 @@
 
 ## 개발 일지
 
-### 구조
+<details>
+    <summary> 구조 </summary>
+
 - [캐시 정책](https://github.com/Team-HGD/SniffMEET/wiki/Cache-Policy)
 - [Persistance layer 추상화 리팩토링 ](https://github.com/Team-HGD/SniffMEET/wiki/Persistance-layer-%EC%B6%94%EC%83%81%ED%99%94-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)
 
-### NI, MPC
+</details>
+
+<details>
+    <summary> NI, MPC </summary>
+
 - [NI, MPC 동작 변경](https://github.com/Team-HGD/SniffMEET/wiki/NI,-MPC-%EC%9C%A0%EC%A6%88%EC%BC%80%EC%9D%B4%EC%8A%A4-%EB%B6%84%EB%A6%AC)
 
-### 프로파일링
+</details>
+
+<details>
+    <summary> 프로파일링 </summary>
+
 - [메모리 프로파일링](https://github.com/Team-HGD/SniffMEET/wiki/%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%82%AC%EC%9A%A9%EB%9F%89-%EC%B8%A1%EC%A0%95)
 - [네트워크 프로파일링](https://github.com/Team-HGD/SniffMEET/wiki/CPU,-%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EC%82%AC%EC%9A%A9%EB%9F%89-%EC%B8%A1%EC%A0%95)
 - [NI, MPC 프로파일링](https://github.com/Team-HGD/SniffMEET/wiki/MPC-NI-%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC%EB%A7%81)
 - [비동기 태스크](https://github.com/Team-HGD/SniffMEET/wiki/%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%83%9C%EC%8A%A4%ED%81%AC)
 - [Signposter 기반 프로파일링 코드 만들기](https://github.com/Team-HGD/SniffMEET/wiki/Signposter-%EA%B8%B0%EB%B0%98-%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC-%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 
-### 리팩토링/리디자인
+</details>
+
+
+<details>
+    <summary> 리팩토링/리디자인 </summary>
+
 - [이미지 다운샘플링, 섬네일 이미지 분리](https://github.com/Team-HGD/SniffMEET/wiki/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%8B%A4%EC%9A%B4%EC%83%98%ED%94%8C%EB%A7%81,-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EB%B6%84%EB%A6%AC)
 
-### 테스트
+</details>
+
+<details>
+    <summary> 테스트 </summary>
+
 - [코드 커버리지](https://github.com/Team-HGD/SniffMEET/wiki/%EC%BD%94%EB%93%9C-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EC%B8%A1%EC%A0%95)
 
-### Supabase
+</details>
+
+<details>
+    <summary> Supabase </summary>
+
 - [Supabase-Pagination](https://github.com/Team-HGD/SniffMEET/wiki/Supabase-Pagination)
 
-
+</details>
 
 ## 기술 공유
 - 배현진
