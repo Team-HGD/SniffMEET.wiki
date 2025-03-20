@@ -1,4 +1,4 @@
-# Welcome To SniffMEET Wiki!
+# Welcome to SniffMEET Wiki!
 - [🏠 Wiki Home](https://github.com/Team-HGD/SniffMEET/wiki)
 
 ## 💬 허거덩 팀 규칙
