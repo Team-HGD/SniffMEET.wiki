@@ -21,6 +21,8 @@ NameDrop 형태의 동작은 기기 간 위치 파악이 중요하다고 생각�
 
 NI 기술은 기기 간 거리와 방향을 측정하는 기술이지만, 기기 간 데이터는 공유시켜주지 않습니다. 하지만 NI 세션 연결을 위해서는 DiscoveryToken을 기기끼리 공유해야 하기 때문에 MPC + NI 형태로 저희만의 ProfileDrop 기능을 구현했습니다.
 
+[CoreBluetooth 기술 조사](https://github.com/Team-HGD/SniffMEET/wiki/Core-Bluetooth)
+
 [MultipeerConnectivity 기술 조사](https://github.com/Team-HGD/SniffMEET/wiki/Multipeer-Connectivity)
 
 [NearbyInteraction 기술 조사](https://github.com/Team-HGD/SniffMEET/wiki/Nearby-Interaction)
