@@ -8,11 +8,12 @@
 
 첫번째 이미지는 프로필 등록 버튼을 누른 바로 그 시점에 행이 발생하면서 메인 스레드를 사용하는 모습이다. 행은 346.68ms 동안 지속되었으며 메인스레드의 cpu 사용률은 100%이다.
 
-두번째 이미지는 프로필 등록 버튼 누를 이후에 화면이 전환되기 직전에 다른 스레드에서 동작되는 모습이다.
+두 번째 이미지는 프로필 등록 과정 후반부에 일부 작업이 백그라운드 스레드에서 수행되기 시작한 모습이다. 하지만 여전히 주요 연산(Supabase 로그인, 로컬 저장 등)이 메인 스레드에서 실행되고 있어 CPU를 크게 점유하고 있는 것을 확인할 수 있다. 즉, 병렬 처리가 제대로 되어있지 않아서 메인 스레드 병목이 발생하고 있어 보인다.
 
-![Screenshot 2025-01-20 at 11.59.08 AM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/80139d14-1b25-4621-a9c8-b0618175db82/Screenshot_2025-01-20_at_11.59.08_AM.png)
+<img width="917" height="626" alt="Screenshot 2025-12-05 at 8 28 48 AM" src="https://github.com/user-attachments/assets/3296bf7c-b41e-463f-b0e0-30b89d328200" />
 
-![Screenshot 2025-01-20 at 11.56.46 AM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/17c7c7e1-a518-410b-acce-0adf2ef959b8/Screenshot_2025-01-20_at_11.56.46_AM.png)
+<img width="917" height="626" alt="Screenshot 2025-12-05 at 8 30 18 AM" src="https://github.com/user-attachments/assets/f7c27da1-a413-4faf-815a-be3f59a9a407" />
+
 
 ### 기존 코드
 
@@ -259,44 +260,49 @@ Task {
 
 전부 동일한 조건 속에서 멀티스레딩 적용 여부만 변경해 측정을 진행했다.
 
-- 1차시도 - 전부 동일한 프로필 정보
-    - 기존 코드 (멀티스레딩 X) - 2.97
+1️⃣ 1차시도 -> 전부 동일한 프로필 정보
+
+1) 기존 코드 (멀티스레딩 X) -> 2.97
     
-    ![Screenshot 2025-01-21 at 12.08.40 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/8ec24512-f1c3-478b-92e4-f127860a94ab/Screenshot_2025-01-21_at_12.08.40_PM.png)
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 35 02 AM" src="https://github.com/user-attachments/assets/466d4783-ab30-42ae-bb51-e51b616e99b1" />
     
-    - async let 사용 - 2.55
+2) async let 사용 -> 2.55
     
-    예상값보다 측정치가 높게 잡혔다. 추가적으로 몇번의 측정을 더해본 결과, 1.75정도의 측정 결과가 나온다.
+예상값보다 측정치가 높게 잡혔다. 추가적으로 몇번의 측정을 더해본 결과, 1.75정도의 측정 결과가 나온다.
+이후 측정에서 전체적으로 비슷한 수치들이 측정되었기 때문에 2.55로 측정되는 시점에 다른(서버나 기기적) 문제가 있었을 것으로 추측할 수 있을 것 같다.
     
-    이후 측정에서 전체적으로 비슷한 수치들이 측정되었기 때문에 2.55로 측정되는 시점에 다른(서버나 기기적) 문제가 있었을 것으로 추측할 수 있을 것 같다.
-    
-    ![Screenshot 2025-01-21 at 12.08.58 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/28b798d3-2b9b-4ea1-a39e-da897cb25566/Screenshot_2025-01-21_at_12.08.58_PM.png)
-    
-    - Task Group 사용 - 1.68
-    
-    ![Screenshot 2025-01-21 at 12.09.15 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/cf6d709e-acb1-49a0-bbb7-8e69093a435c/Screenshot_2025-01-21_at_12.09.15_PM.png)
-    
-- 2차시도 - 이미지만 좀 더 큰 용량으로 변경
-    - 기존 코드 (멀티스레딩 X) - 2.50
-    
-    ![Screenshot 2025-01-21 at 12.11.50 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/365cb54f-39f7-4919-8e95-4a73b767114a/Screenshot_2025-01-21_at_12.11.50_PM.png)
-    
-    - async let 사용 - 1.85
-    
-    ![Screenshot 2025-01-21 at 12.12.02 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/3528df24-c653-4f38-b737-fc7ce7196826/Screenshot_2025-01-21_at_12.12.02_PM.png)
-    
-    - Task Group 사용 - 1.75
-    
-    ![Screenshot 2025-01-21 at 12.12.12 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/fcd41e6e-43e1-4cf0-8f69-b82abcb0b94f/Screenshot_2025-01-21_at_12.12.12_PM.png)
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 35 41 AM" src="https://github.com/user-attachments/assets/11263807-c81f-4093-ac9c-32b7e562a27f" />
     
 
-- 예외 - Group 2개의 경우  - 2.36
+3) Task Group 사용 -> 1.68
     
-    ![Screenshot 2025-01-21 at 1.30.53 PM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/0d562b30-f1b0-432b-8923-b34e4ef71963/Screenshot_2025-01-21_at_1.30.53_PM.png)
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 35 59 AM" src="https://github.com/user-attachments/assets/3c02eb10-d3b0-4c91-b5e7-f8f888e2f64d" />
     
-- 예외 - 3가지 전부 병렬처리한 경우 - 1.52
+---
+
+2️⃣ 2차시도 : 이미지만 좀 더 큰 용량으로 변경
+
+1) 기존 코드 (멀티스레딩 X) -> 2.50
     
-    ![Screenshot 2025-01-22 at 11.38.16 AM.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/776c7675-16bf-48e0-a079-b244584246c7/c29081c9-70f5-4bd8-b2a0-383674f9d2dc/Screenshot_2025-01-22_at_11.38.16_AM.png)
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 36 15 AM" src="https://github.com/user-attachments/assets/6679c202-03d9-4b24-a527-0ce254d0bd3d" />
+    
+2) async let 사용 -> 1.85
+    
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 36 36 AM" src="https://github.com/user-attachments/assets/2db9db70-6ab9-4d65-8b38-8e00dd987c21" />
+    
+3) Task Group 사용 -> 1.75
+    
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 36 56 AM" src="https://github.com/user-attachments/assets/474f0a78-f3a8-4e75-b725-d851ecb16377" />
+
+---
+
+🚧 예외 : Group 2개의 경우 -> 2.36
+    
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 37 19 AM" src="https://github.com/user-attachments/assets/eb8b4393-37bd-41a7-b6e4-06b328441e2e" />
+    
+🚧 예외 : 3가지 전부 병렬처리한 경우 -> 1.52
+    
+<img width="883" height="39" alt="Screenshot 2025-12-05 at 8 37 33 AM" src="https://github.com/user-attachments/assets/bdfe4f45-4680-463b-b095-878c0f73f1ba" />
     
 
 최종적으로 Group을 1개 사용한 Task Group 방식을 사용해 프로필 등록 시점의 시간 지연을 줄였다.
