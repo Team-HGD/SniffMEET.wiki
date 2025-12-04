@@ -23,7 +23,7 @@ NI 기술은 기기 간 거리와 방향을 측정하는 기술이지만, 기기
 
 [MultipeerConnectivity 기술 조사](https://github.com/Team-HGD/SniffMEET/wiki/Multipeer-Connectivity)
 
-연결2
+[NearbyInteraction 기술 조사](https://github.com/Team-HGD/SniffMEET/wiki/Nearby-Interaction)
 
 ## 사용
 
