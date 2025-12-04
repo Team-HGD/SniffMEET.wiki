@@ -32,7 +32,7 @@
 - [NI, MPC 프로파일링](https://github.com/Team-HGD/SniffMEET/wiki/MPC-NI-%ED%94%84%EB%A1%9C%ED%8C%8C%EC%9D%BC%EB%A7%81)
 - [비동기 태스크](https://github.com/Team-HGD/SniffMEET/wiki/%EB%B9%84%EB%8F%99%EA%B8%B0-%ED%83%9C%EC%8A%A4%ED%81%AC)
 - [Signposter 기반 프로파일링 코드 만들기](https://github.com/Team-HGD/SniffMEET/wiki/Signposter-%EA%B8%B0%EB%B0%98-%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC-%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0)
-- [Hang 발생 지점 개선 (회원가입)](https://github.com/Team-HGD/SniffMEET/wiki/Hang-%EB%B0%9C%EC%83%9D-%EC%A7%80%EC%A0%90-%EA%B0%9C%EC%84%A0-(%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85)
+- [Hang 발생 지점 개선 (회원가입)](https://github.com/Team-HGD/SniffMEET/wiki/Hang-%EB%B0%9C%EC%83%9D-%EC%A7%80%EC%A0%90-%EA%B0%9C%EC%84%A0-(%ED%9A%8C%EC%9B%90%EA%B0%80%EC%9E%85))
 
 </details>
 
