@@ -19,6 +19,7 @@
 <details>
     <summary> NI, MPC </summary>
 
+- [ProfileDrop 설계 및 구현](https://github.com/Team-HGD/SniffMEET/wiki/ProfileDrop-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EA%B5%AC%ED%98%84)
 - [NI, MPC 동작 변경](https://github.com/Team-HGD/SniffMEET/wiki/NI,-MPC-%EC%9C%A0%EC%A6%88%EC%BC%80%EC%9D%B4%EC%8A%A4-%EB%B6%84%EB%A6%AC)
 
 </details>
